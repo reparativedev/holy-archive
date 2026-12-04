@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>And honestly? That's real.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Divination App Reviews Archive</h1>
+    <p>Screenshots from the App Store written by users of spiritual, wiccan, and fortune-telling apps.</p>
+    <div class="archive">
+    <!-- IMAGES -->
+</div>
+
+    <script>
+        const pics = ["001.jpg", "002.jpg", "003.jpg"];
+
+        document.getElementById("archive").innerHTML = pics.map(pic =>
+            `<img src="pics/${pic}">`
+        ).join("");
+    </script>
+</body>
+</html>
