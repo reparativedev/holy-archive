@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>And honestly? That's real.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+         <h2>And honestly? That's real.</h2>
+        <p>Screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
+    </header>
+    <nav>
+         <button href="index.html">Archive</a>
+        <a href="abstract.html">Abstract</a>
+    </nav>
+
+    <div class="archive">
+        
+    </div>
+
+    <div id="lightbox">
+        <button id="close" onclick="closeImage()">x</button>
+        <button id="prev" onclick="changeImage(-1)">&lt;</button>
+        <img id="largeImage">
+        <button id="next" onclick="changeImage(1)">&gt;</button>
+    </div>
+
+    <script src="pics.js"></script>
+
+    <script>
+        const archive = document.querySelector(".archive");
+        pics.sort(() => Math.random() - 0.5);
+
+        const images = pics.map((file, i) => {
+            const img = document.createElement("img");
+            img.src = `pics/${file}`;
+            img.alt = "App Store review screenshot";
+            img.loading = "lazy"; // waits to load until you scroll near it
+            img.onclick = () => openImage(i);
+            archive.appendChild(img);
+            return img;
+        });
+
+        let currentIndex = 0;
+
+        function openImage(index) {
+            currentIndex = index;
+            showImage();
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        function showImage() {
+            document.getElementById("largeImage").src = images[currentIndex].src;
+        }
+
+        function closeImage() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+
+        function changeImage(direction) {
+            currentIndex = (currentIndex + direction + images.length) % images.length;
+            showImage();
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (document.getElementById("lightbox").style.display !== "flex") return;
+
+            if (e.key === "ArrowRight") changeImage(1);
+            if (e.key === "ArrowLeft") changeImage(-1);
+            if (e.key === "Escape") closeImage();
+        });
+    </script>
+</body>
+</html>

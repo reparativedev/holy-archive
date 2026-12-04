@@ -1,0 +1,76 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+.archive {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+img {
+    width: 100%;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+#largeImage {
+    max-width: 85%;
+    max-height: 90vh;
+    width: auto;
+    object-fit: contain;
+}
+
+#lightbox button {
+    position: absolute;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#close {
+    top: 20px;
+    right: 30px;
+}
+
+#prev {
+    left: 20px;
+}
+
+#next {
+    right: 20px;
+}
