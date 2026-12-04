@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>And honestly? That's real.</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Divination App Reviews Archive</h1>
-    <p>Screenshots from the App Store written by users of spiritual, wiccan, and fortune-telling apps.</p>
-    
+    <header>
+         <h2>And honestly? That's real.</h2>
+        <p>Screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
+    </header>
+    <nav>
+         <a href="index.html">Archive</a>
+        <a href="abstract.html">Abstract</a>
+    </nav>
+
     <div class="archive">
         <!-- IMAGES -->
     </div>
 
     <div id="lightbox">
         <button id="close" onclick="closeImage()">x</button>
-        <button id="prev" onclick="changeImage(-1)">←</button>
+        <button id="prev" onclick="changeImage(-1)">&lt</button>
         <img id="largeImage">
-        <button id="next" onclick="changeImage(1)">→</button>
+        <button id="next" onclick="changeImage(1)">&gt</button>
     </div>
 
     <script>
