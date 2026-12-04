@@ -9,12 +9,12 @@
 <body>
     <header>
         <h1>And honestly? That's real.</h1>
-        <p>Screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
     </header>
     <nav>
         <a href="index.html" aria-current="page">Archive</a>
         <a href="abstract.html">Abstract</a>
     </nav>
+    <p><span id="count"></span> screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
 
     <div class="archive">
         
@@ -42,6 +42,8 @@
             archive.appendChild(img);
             return img;
         });
+
+        document.getElementById("count").textContent = images.length;
 
         let currentIndex = 0;
 
