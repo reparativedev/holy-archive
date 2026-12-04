@@ -3,6 +3,10 @@ body {
     font-family: "Courier New", serif;
 }
 
+nav {
+    margin-bottom: 10px;
+}
+
 .archive {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
