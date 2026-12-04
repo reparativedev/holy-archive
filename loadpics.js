@@ -1,17 +1,6 @@
 const fs = require("fs");
 
 const pics = fs.readdirSync("pics")
-    .filter(file => file.toLowerCase().endsWith(".jpeg"));
+    .filter(file => /\.(jpe?g|png)$/i.test(file));
 
-// shuffle
-pics.sort(() => Math.random() - 0.5);
-
-const html = pics.map((file, i) =>
-    `<img src="pics/${file}" onclick="openImage(${i})">`
-).join("\n");
-
-let page = fs.readFileSync("index.html", "utf8");
-
-page = page.replace("<!-- IMAGES -->", html);
-
-fs.writeFileSync("index.html", page);
+fs.writeFileSync("pics.js", `const pics = ${JSON.stringify(pics)};`);

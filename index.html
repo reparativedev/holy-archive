@@ -17,24 +17,31 @@
     </nav>
 
     <div class="archive">
-        <!-- IMAGES -->
+        
     </div>
 
     <div id="lightbox">
         <button id="close" onclick="closeImage()">x</button>
-        <button id="prev" onclick="changeImage(-1)">&lt</button>
+        <button id="prev" onclick="changeImage(-1)">&lt;</button>
         <img id="largeImage">
-        <button id="next" onclick="changeImage(1)">&gt</button>
+        <button id="next" onclick="changeImage(1)">&gt;</button>
     </div>
 
+    <script src="pics.js"></script>
+
     <script>
-        const images = Array.from(document.querySelectorAll(".archive img"));
-
-        // randomize gallery on every refresh
-        images.sort(() => Math.random() - 0.5);
-
         const archive = document.querySelector(".archive");
-        images.forEach(img => archive.appendChild(img));
+        pics.sort(() => Math.random() - 0.5);
+
+        const images = pics.map((file, i) => {
+            const img = document.createElement("img");
+            img.src = `pics/${file}`;
+            img.alt = "App Store review screenshot";
+            img.loading = "lazy"; // waits to load until you scroll near it
+            img.onclick = () => openImage(i);
+            archive.appendChild(img);
+            return img;
+        });
 
         let currentIndex = 0;
 
