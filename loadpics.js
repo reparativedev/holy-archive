@@ -1,7 +1,7 @@
 const fs = require("fs");
 
 const pics = fs.readdirSync("pics")
-    .filter(file => file.toLowerCase().endsWith(".jpg"));
+    .filter(file => file.toLowerCase().endsWith(".jpeg"));
 
 // shuffle
 pics.sort(() => Math.random() - 0.5);
