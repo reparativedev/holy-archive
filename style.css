@@ -1,59 +1,48 @@
 body {
-    margin: 20px;
-    font-family: serif;
+    font-family: sans-serif;
+}
+
+header {
+    margin: 10px;
 }
 
 h1 {
-    margin-bottom: 10px;
-}
-
-a {
-    border: 1px solid black;
-    padding: 2px 4px;
-    border-radius: 5px;
-    text-decoration: none;
-    margin-right: 3px;
-    background-color: rgb(231, 231, 231);
-    color: black;
-}
-
-nav a[aria-current="page"] {
-    background: black;
-    color: white;
-}
-
-nav {
-    margin-bottom: 30px;
+    margin-bottom: -5px;
+    font-weight: 500;
+    background-color: #f6d958;
 }
 
 img {
     width: 100%;
 }
 
-/* archive page only: fill the window exactly, no gap underneath */
 .archive-page {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;          /* accounts for mobile browser bars */
-    box-sizing: border-box;
     margin: 0;
-    padding: 20px 20px 0;
+
+    
+    --hand-width: 260px;
+    --hand-left: 100px;  /* moves hand and card */
+    --card-width: 320px;
+    --card-left: calc(var(--hand-left) + 10px);
+    --grip: 142px;  /* card's bottom edge */
 }
 
-/* the table the pile sits on */
+.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    z-index: 50;
+    pointer-events: none;  /* clicks pass through to cards... */
+}
+
+.top a { pointer-events: auto; text-shadow: none; } 
+.top h1 { margin-top: 0; }
+.top nav { margin-bottom: 0; }
+
 .archive {
     position: relative;
-    flex: 1;                 /* take all the leftover height */
-    min-height: 400px;
-    margin: 0 -20px;         /* reach the left and right window edges */
-    overflow: hidden;
-
-    /* TUNING: all in pixels, so screen width doesn't move anything */
-    --hand-width: 260px;
-    --card-width: 320px;
-    --card-left: 10px;       /* card's distance from the left edge */
-    --grip: 142px;           /* height of the card's bottom edge above the floor */
+    isolation: isolate;    /* card stacking stays underneath header and hand */
 }
 
 .card {
@@ -62,35 +51,31 @@ img {
     cursor: grab;
     touch-action: none;
     user-select: none;
-    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.3));
-    transition: left .4s, top .4s, width .4s, rotate .4s, translate .4s;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
 }
 
-.card:active {
-    transition: none;
-    cursor: grabbing;
-}
-
-.card.held {
-    left: var(--card-left) !important;
-    top: calc(100% - var(--grip)) !important;
-    translate: 0 -100%;               /* shift up by its own height: bottom edge lands on --grip */
-    transform-origin: bottom center;  /* tilt around the bottom, so it stays put */
-    rotate: 0deg !important;
-    width: var(--card-width);
-    max-height: calc(100% - var(--grip) - 20px);  /* very tall images shrink to fit */
-    object-fit: contain;
-    object-position: bottom;
-    z-index: 100000 !important;
-    cursor: default;
-}
+.card:active { cursor: grabbing; }
 
 .hand {
-    position: absolute;
-    left: 0;
+    position: fixed;
+    left: var(--hand-left);
     bottom: 0;
     width: var(--hand-width);
-    z-index: 100001;
+    z-index: 40;
     pointer-events: none;
-    /* scale: -1 1; */       /* uncomment to mirror the hand */
+}
+
+.hand-back { z-index: 20; }
+
+.held-card {
+    position: fixed;
+    left: var(--card-left);
+    bottom: var(--grip);
+    width: var(--card-width);
+    height: auto;
+    max-height: calc(100vh - var(--grip) - 120px);
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 2px 20px rgb(0 0 0 / 0.2));
+    z-index: 30;
 }

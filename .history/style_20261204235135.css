@@ -1,0 +1,113 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+img {
+    width: 100%;
+}
+
+.archive-page {
+    margin: 0;
+
+    
+    --hand-width: 260px;
+    --hand-left: 100px;  /* moves hand and card */
+    --card-width: 320px;
+    --card-left: calc(var(--hand-left) + 10px);
+    --grip: 142px;  /* height of the card's bottom edge */
+}
+
+/* header stays put; no background, so cards show around and behind it */
+.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    z-index: 50;
+    pointer-events: none;                          /* clicks pass through to cards... */
+    text-shadow: 0 0 4px white, 0 0 8px white;     /* keeps text readable over cards */
+}
+
+.top a { pointer-events: auto; text-shadow: none; } /* ...except on the links */
+.top h1 { margin-top: 0; }
+.top nav { margin-bottom: 0; }
+
+/* the big table; its size is set by the script */
+.archive {
+    position: relative;
+    isolation: isolate;      /* card stacking stays underneath header and hand */
+}
+
+.card {
+    position: absolute;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+
+.card:active { cursor: grabbing; }
+
+/* layers, bottom to top: back hand (20), held card (30), front hand (40) */
+.hand {
+    position: fixed;
+    left: var(--hand-left);
+    bottom: 0;
+    width: var(--hand-width);
+    z-index: 40;
+    pointer-events: none;
+    /* scale: -1 1; */       /* uncomment to mirror the hands */
+}
+
+.hand-back { z-index: 20; }
+
+.held-card {
+    position: fixed;
+    left: var(--card-left);
+    bottom: var(--grip);
+    width: var(--card-width);
+    height: auto;
+    max-height: calc(100vh - var(--grip) - 20px);
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.3));
+    z-index: 30;
+}
+
+.home {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    font: inherit;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 4px 8px;
+    background: white;
+    cursor: pointer;
+}
