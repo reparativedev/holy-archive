@@ -1,15 +1,21 @@
 body {
-    font-family: sans-serif;
+    font-family: serif;
 }
 
 header {
-    margin: 10px;
+    color: rgb(236, 236, 236);
+    background-color: #0033BB;
+    padding: 15px 15px;
+    border: 2px solid rgb(254, 225, 59);
 }
 
 h1 {
-    margin-bottom: -5px;
+    margin-bottom: -10px;
     font-weight: 500;
-    background-color: #f6d958;
+}
+
+p {
+    margin-bottom: 0px;
 }
 
 img {
@@ -31,7 +37,6 @@ img {
     position: fixed;
     top: 0;
     left: 0;
-    padding: 20px;
     z-index: 50;
     pointer-events: none;  /* clicks pass through to cards... */
 }
