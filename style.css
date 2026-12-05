@@ -12,6 +12,7 @@ header {
 h1 {
     margin-bottom: -10px;
     font-weight: 500;
+    font-style: italic;
 }
 
 p {
