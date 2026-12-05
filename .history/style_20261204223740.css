@@ -1,0 +1,42 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+
+
+#close {
+    top: 20px;
+    right: 30px;
+}
+
+#prev {
+    left: 20px;
+}
+
+#next {
+    right: 20px;
+}

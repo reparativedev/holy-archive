@@ -1,0 +1,96 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+img {
+    width: 100%;
+}
+
+/* archive page only: fill the window exactly, no gap underneath */
+.archive-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;          /* accounts for mobile browser bars */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 20px 0;
+}
+
+/* the table the pile sits on */
+.archive {
+    position: relative;
+    flex: 1;                 /* take all the leftover height */
+    min-height: 400px;
+    margin: 0 -20px;         /* reach the left and right window edges */
+    overflow: hidden;
+
+    /* TUNING: all in pixels, so screen width doesn't move anything */
+    --hand-width: 260px;
+    --card-width: 620px;
+    --card-left: 10px;       /* card's distance from the left edge */
+    --grip: 142px;           /* height of the card's bottom edge above the floor */
+}
+
+.card {
+    position: absolute;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.3));
+    transition: left .4s, top .4s, width .4s, rotate .4s, translate .4s;
+}
+
+.card:active {
+    transition: none;
+    cursor: grabbing;
+}
+
+.card.held {
+    left: var(--card-left) !important;
+    top: calc(100% - var(--grip)) !important;
+    translate: 0 -100%;               /* shift up by its own height: bottom edge lands on --grip */
+    transform-origin: bottom center;  /* tilt around the bottom, so it stays put */
+    rotate: 0deg !important;
+    width: var(--card-width);
+    max-height: calc(100% - var(--grip) - 20px);  /* very tall images shrink to fit */
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 100000 !important;
+    cursor: default;
+}
+
+.hand {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--hand-width);
+    z-index: 100001;
+    pointer-events: none;
+    /* scale: -1 1; */       /* uncomment to mirror the hand */
+}

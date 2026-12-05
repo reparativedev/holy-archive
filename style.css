@@ -26,51 +26,71 @@ nav {
     margin-bottom: 30px;
 }
 
-.archive {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    
-}
-
 img {
     width: 100%;
 }
 
-#lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: black;
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
+/* archive page only: fill the window exactly, no gap underneath */
+.archive-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;          /* accounts for mobile browser bars */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 20px 0;
 }
 
-#largeImage {
-    max-width: 85%;
-    max-height: 90vh;
-    width: auto;
-    object-fit: contain;
+/* the table the pile sits on */
+.archive {
+    position: relative;
+    flex: 1;                 /* take all the leftover height */
+    min-height: 400px;
+    margin: 0 -20px;         /* reach the left and right window edges */
+    overflow: hidden;
+
+    /* TUNING: all in pixels, so screen width doesn't move anything */
+    --hand-width: 260px;
+    --card-width: 320px;
+    --card-left: 10px;       /* card's distance from the left edge */
+    --grip: 142px;           /* height of the card's bottom edge above the floor */
 }
 
-#lightbox button {
+.card {
     position: absolute;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 30px;
-    cursor: pointer;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.3));
+    transition: left .4s, top .4s, width .4s, rotate .4s, translate .4s;
 }
 
-#close {
-    top: 20px;
-    right: 30px;
+.card:active {
+    transition: none;
+    cursor: grabbing;
 }
 
-#prev {
-    left: 20px;
+.card.held {
+    left: var(--card-left) !important;
+    top: calc(100% - var(--grip)) !important;
+    translate: 0 -100%;               /* shift up by its own height: bottom edge lands on --grip */
+    transform-origin: bottom center;  /* tilt around the bottom, so it stays put */
+    rotate: 0deg !important;
+    width: var(--card-width);
+    max-height: calc(100% - var(--grip) - 20px);  /* very tall images shrink to fit */
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 100000 !important;
+    cursor: default;
 }
 
-#next {
-    right: 20px;
+.hand {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--hand-width);
+    z-index: 100001;
+    pointer-events: none;
+    /* scale: -1 1; */       /* uncomment to mirror the hand */
 }

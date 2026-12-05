@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>And honestly? That's real.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>And honestly? That's real.</h1>
+    </header>
+    <nav>
+        <a href="index.html" aria-current="page">Archive</a>
+        <a href="abstract.html">Abstract</a>
+    </nav>
+    <p><span id="count"></span> screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
+
+    <div class="archive">
+        <img class="hand" src="assets/emoji_hand_1.png" alt="">
+    </div>
+
+    <script src="pics.js"></script>
+
+    <script>
+        const archive = document.querySelector(".archive");
+        pics.sort(() => Math.random() - 0.5);
+
+        const images = pics.map((file, i) => {
+            const img = document.createElement("img");
+            img.src = `${file}`;
+            img.onclick = () => openImage(i);
+            archive.appendChild(img);
+            return img;
+        });
+
+        document.getElementById("count").textContent = images.length;
+
+        let currentIndex = 0;
+
+        function changeImage(direction) {
+            currentIndex = (currentIndex + direction + images.length) % images.length;
+            showImage();
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (document.getElementById("lightbox").style.display !== "flex") return;
+
+            if (e.key === "ArrowRight") changeImage(1);
+            if (e.key === "ArrowLeft") changeImage(-1);
+            if (e.key === "Escape") closeImage();
+        });
+    </script>
+</body>
+</html>

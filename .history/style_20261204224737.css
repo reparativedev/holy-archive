@@ -1,0 +1,73 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+img {
+    width: 100%;
+}
+
+/* the table the pile sits on */
+.archive {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.card {
+    position: absolute;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+    transition: left .4s, top .4s, width .4s, rotate .4s;
+}
+
+.card:active {
+    transition: none;
+    cursor: grabbing;
+}
+
+/* nudge these numbers until the fingers sit right */
+.card.held {
+    left: calc(100% - min(500px, 100%)) !important;
+    top: 5% !important;
+    width: min(320px, 85%);
+    rotate: -6deg !important;
+    z-index: 100000 !important;
+    cursor: default;
+}
+
+.hand {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(260px, 50%);
+    z-index: 100001;
+    pointer-events: none;
+}

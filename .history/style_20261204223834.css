@@ -1,0 +1,53 @@
+body {
+    margin: 20px;
+    font-family: serif;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    border: 1px solid black;
+    padding: 2px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 3px;
+    background-color: rgb(231, 231, 231);
+    color: black;
+}
+
+nav a[aria-current="page"] {
+    background: black;
+    color: white;
+}
+
+nav {
+    margin-bottom: 30px;
+}
+
+.archive { 
+    position: relative; 
+    height: 80vh; 
+    overflow: hidden; 
+}
+
+.card {
+    position: absolute;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;   /* lets fingers drag instead of scroll */
+    user-select: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+    transition: left .4s, top .4s, width .4s, rotate .4s;
+}
+
+.card:active { transition: none; cursor: grabbing; }  /* no lag while dragging */
+
+.hand { 
+    position: absolute; 
+    right: 0; 
+    bottom: 0; 
+    width: 260px; 
+    z-index: 10001; pointer-events: none; }
+

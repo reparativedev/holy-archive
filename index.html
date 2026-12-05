@@ -6,7 +6,7 @@
     <title>And honestly? That's real.</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="archive-page">
     <header>
         <h1>And honestly? That's real.</h1>
     </header>
@@ -17,61 +17,101 @@
     <p><span id="count"></span> screenshots from the App Store written by users of spiritual, divination, and fortune-telling apps.</p>
 
     <div class="archive">
-        
-    </div>
-
-    <div id="lightbox">
-        <button id="close" onclick="closeImage()">x</button>
-        <button id="prev" onclick="changeImage(-1)">&lt;</button>
-        <img id="largeImage">
-        <button id="next" onclick="changeImage(1)">&gt;</button>
+        <img class="hand" src="assets/emoji_hand_1.png" alt="">
     </div>
 
     <script src="pics.js"></script>
 
     <script>
+        // swap these two if your hands are the other way around
+        const OPEN_HAND = "assets/emoji_hand_1.png";
+        const CLOSED_HAND = "assets/emoji_hand_2.png";
+
         const archive = document.querySelector(".archive");
+        const hand = document.querySelector(".hand");
+
+        let topZ = 1;      // the highest layer used so far
+        let held = null;   // the card in the hand, if any
+
+        // random spot and tilt
+        function scatter(card) {
+            card.style.left = `calc(${Math.random()} * (100% - 180px))`;
+            card.style.top = `calc(${Math.random()} * (100% - 250px))`;
+            card.style.rotate = `${Math.random() * 30 - 15}deg`;
+            card.style.zIndex = ++topZ;
+        }
+
+        function pickUp(card) {
+            if (card === held) return;
+            putDown();                    // exchange: let go of the old one first
+            held = card;
+            card.classList.add("held");
+            hand.src = CLOSED_HAND;
+        }
+
+        function putDown() {
+            if (!held) return;
+            held.classList.remove("held");
+            scatter(held);                // tossed back on top of the pile
+            held = null;
+            hand.src = OPEN_HAND;
+        }
+
+        // drag to move, click (without moving) to pick up
+        function makeDraggable(card) {
+            let startX, startY, originX, originY, moved;
+            card.draggable = false;
+
+            card.addEventListener("pointerdown", e => {
+                if (e.button !== 0 || card === held) return;
+                card.setPointerCapture(e.pointerId);
+                startX = e.clientX;
+                startY = e.clientY;
+                originX = card.offsetLeft;
+                originY = card.offsetTop;
+                moved = false;
+                card.style.zIndex = ++topZ;
+            });
+
+            card.addEventListener("pointermove", e => {
+                if (!card.hasPointerCapture(e.pointerId)) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.hypot(dx, dy) > 5) moved = true;
+                if (moved) {
+                    card.style.left = `${originX + dx}px`;
+                    card.style.top = `${originY + dy}px`;
+                }
+            });
+
+            card.addEventListener("pointerup", e => {
+                if (card.hasPointerCapture(e.pointerId) && !moved) pickUp(card);
+            });
+        }
+
         pics.sort(() => Math.random() - 0.5);
 
-        const images = pics.map((file, i) => {
+        pics.forEach(file => {
             const img = document.createElement("img");
-            img.src = `pics/${file}`;
-            img.alt = "App Store review screenshot";
-            img.loading = "lazy"; // waits to load until you scroll near it
-            img.onclick = () => openImage(i);
+            img.src = file;
+            img.alt = file.startsWith("tarot/") ? "Emoji tarot card" : "App Store review screenshot";
+            img.className = "card";
+            scatter(img);
+            makeDraggable(img);
             archive.appendChild(img);
-            return img;
         });
 
-        document.getElementById("count").textContent = images.length;
+        // count reviews only, not tarot cards
+        document.getElementById("count").textContent =
+            pics.filter(file => file.startsWith("pics/")).length;
 
-        let currentIndex = 0;
+        // click open space or press Escape to discard
+        document.addEventListener("pointerdown", e => {
+            if (!e.target.closest(".card")) putDown();
+        });
 
-        function openImage(index) {
-            currentIndex = index;
-            showImage();
-            document.getElementById("lightbox").style.display = "flex";
-        }
-
-        function showImage() {
-            document.getElementById("largeImage").src = images[currentIndex].src;
-        }
-
-        function closeImage() {
-            document.getElementById("lightbox").style.display = "none";
-        }
-
-        function changeImage(direction) {
-            currentIndex = (currentIndex + direction + images.length) % images.length;
-            showImage();
-        }
-
-        document.addEventListener("keydown", function(e) {
-            if (document.getElementById("lightbox").style.display !== "flex") return;
-
-            if (e.key === "ArrowRight") changeImage(1);
-            if (e.key === "ArrowLeft") changeImage(-1);
-            if (e.key === "Escape") closeImage();
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") putDown();
         });
     </script>
 </body>
