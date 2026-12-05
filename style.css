@@ -3,10 +3,16 @@ body {
 }
 
 header {
+    margin-top: 0;
     color: rgb(236, 236, 236);
     background-color: #0033BB;
     padding: 15px 15px;
     border: 2px solid rgb(254, 225, 59);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    pointer-events: none;  /* clicks pass through to cards... */
 }
 
 h1 {
@@ -29,17 +35,9 @@ img {
     
     --hand-width: 260px;
     --hand-left: 100px;  /* moves hand and card */
-    --card-width: 320px;
-    --card-left: calc(var(--hand-left) + 10px);
+    --card-width: 520px;
+    --card-left: calc(var(--hand-left) - 30px);
     --grip: 142px;  /* card's bottom edge */
-}
-
-.top {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    pointer-events: none;  /* clicks pass through to cards... */
 }
 
 .top a { pointer-events: auto; text-shadow: none; } 
@@ -85,3 +83,7 @@ img {
     filter: drop-shadow(0 2px 20px rgb(0 0 0 / 0.2));
     z-index: 30;
 }
+
+.archive-page { cursor: grab; min-height: 100vh; }
+
+.panning, .panning .card { cursor: grabbing; }

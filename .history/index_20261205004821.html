@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>And honestly? That's real.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="archive-page">
+    <div class="top">
+        <header>
+            <h1>And honestly? That's real.</h1>
+            <p><span id="count"></span> screenshots of reviews written by users of spiritual, divination, and fortune-telling apps.</p>
+        </header>
+    </div>
+
+    <div class="archive"></div>
+
+    <img class="hand hand-back" src="assets/emoji_hand_3.png" alt="" hidden>
+    <img class="hand hand-front" src="assets/emoji_hand_1.png" alt="">
+
+    <script src="pics.js"></script>
+
+    <script>
+        const OPEN_HAND = "assets/emoji_hand_1.png";
+        const CLOSED_HAND = "assets/emoji_hand_2.png";
+
+        const archive = document.querySelector(".archive");
+        const hand = document.querySelector(".hand-front");
+        const handBack = document.querySelector(".hand-back");
+        new Image().src = CLOSED_HAND;   // load early so the swap doesn't flicker
+
+        let topZ = 1;      // the highest layer used so far
+        let held = null;   // { card, copy } while something is in the hand
+
+        // where the big copy has to be to sit exactly over the small card
+        function overCard(card, copy) {
+            const a = card.getBoundingClientRect();
+            const b = copy.getBoundingClientRect();
+            const x = (a.left + a.width / 2) - (b.left + b.width / 2);
+            const y = (a.top + a.height / 2) - (b.top + b.height / 2);
+            const size = card.offsetWidth / copy.offsetWidth;
+            return { x, y, rx: 0, ry: 0, rz: parseFloat(card.style.rotate), size };
+        }
+
+        const flight = { duration: 350, easing: "ease-in-out" };
+        const TILT = 35;   // most degrees of 3D lean mid-flight
+
+        // the three stages of a trip from the table to the hand
+        function path(card, copy) {
+            const start = overCard(card, copy);
+            const lean = () => (Math.random() * 2 - 1) * TILT;
+            const middle = {
+                x: start.x / 2,
+                y: start.y / 2,
+                rx: lean(),            // tips top or bottom away
+                ry: lean(),            // tips left or right away
+                rz: lean() / 2,        // spins flat
+                size: (start.size + 1) / 2
+            };
+            const end = { x: 0, y: 0, rx: 0, ry: 0, rz: 0, size: 1 };
+
+            return [start, middle, end].map(p => ({
+                transform: `perspective(800px) translate(${p.x}px, ${p.y}px) ` +
+                    `rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${p.size})`
+            }));
+        }
+
+        // the card stays on the table (hidden) and a big copy flies to the hand
+        function pickUp(card) {
+            if (!card.naturalWidth) return;   // image hasn't loaded yet
+            putDown();                        // exchange: let go of the old one first
+
+            const copy = document.createElement("img");
+            copy.src = card.src;
+            copy.alt = card.alt;
+            copy.width = card.naturalWidth;   // gives the browser its shape right away
+            copy.height = card.naturalHeight;
+            copy.className = "held-card";
+            document.body.appendChild(copy);
+            copy.animate(path(card, copy), flight);
+
+            card.style.visibility = "hidden";
+            held = { card, copy };
+            hand.src = CLOSED_HAND;
+            handBack.hidden = false;
+        }
+
+        function putDown() {
+            if (!held) return;
+            const { card, copy } = held;
+            held = null;
+            hand.src = OPEN_HAND;
+            handBack.hidden = true;
+
+            copy.getAnimations().forEach(animation => animation.cancel());
+            // same kind of path, played from the hand back to the table
+            const back = copy.animate(path(card, copy).reverse(), { ...flight, fill: "forwards" });
+            back.onfinish = () => {
+                copy.remove();
+                card.style.visibility = "";
+                card.style.zIndex = ++topZ;   // lands on top
+            };
+        }
+
+        // drag to move, click (without moving) to pick up
+        function makeDraggable(card) {
+            let startX, startY, originX, originY, moved;
+            card.draggable = false;
+
+            card.addEventListener("pointerdown", e => {
+                if (e.button !== 0) return;
+                card.setPointerCapture(e.pointerId);
+                startX = e.clientX;
+                startY = e.clientY;
+                originX = card.offsetLeft;
+                originY = card.offsetTop;
+                moved = false;
+                card.style.zIndex = ++topZ;
+            });
+
+            card.addEventListener("pointermove", e => {
+                if (!card.hasPointerCapture(e.pointerId)) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.hypot(dx, dy) > 5) moved = true;
+                if (moved) {
+                    card.style.left = `${originX + dx}px`;
+                    card.style.top = `${originY + dy}px`;
+                }
+            });
+
+            card.addEventListener("pointerup", e => {
+                if (card.hasPointerCapture(e.pointerId) && !moved) pickUp(card);
+            });
+        }
+
+        const shuffle = list => {
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+            return list;
+        };
+
+        // repeat the tarot designs until they make up 30% of the table
+        const reviews = pics.filter(file => file.startsWith("pics/"));
+        const designs = shuffle(pics.filter(file => file.startsWith("tarot/")));
+        const tarotTotal = designs.length ? Math.round(reviews.length * 3 / 7) : 0;
+        const tarot = Array.from({ length: tarotTotal }, (_, i) => designs[i % designs.length]);
+        const deck = shuffle([...reviews, ...tarot]);
+
+        // SPREAD: bigger cells = more space between cards
+        const CELL_W = 150;
+        const CELL_H = 130;
+        const EDGE = 0;
+        const columns = Math.ceil(Math.sqrt(deck.length));
+        const rows = Math.ceil(deck.length / columns);
+        archive.style.width = `${columns * CELL_W + EDGE * 2}px`;
+        archive.style.height = `${rows * CELL_H + EDGE * 2}px`;
+
+        const random = range => (Math.random() * 2 - 1) * range;   // between -range and +range
+
+        deck.forEach((file, i) => {
+            const img = document.createElement("img");
+            img.loading = "lazy";     // only downloads when you get near it
+            img.decoding = "async";   // doesn't freeze the page while unpacking
+            img.src = file;
+            img.alt = file.startsWith("tarot/") ? "Emoji tarot card" : "App Store review screenshot";
+            img.className = "card";
+
+            // its own cell in a loose grid, nudged so it doesn't look like one
+            img.style.left = `${EDGE + (i % columns) * CELL_W + random(70)}px`;
+            img.style.top = `${EDGE + Math.floor(i / columns) * CELL_H + random(60)}px`;
+
+            // mostly slight tilts; about 1 in 7 leans more
+            const tilt = Math.random() < 0.15 ? random(18) : random(4);
+            img.style.rotate = `${tilt}deg`;
+
+            makeDraggable(img);
+            archive.appendChild(img);
+        });
+
+        document.getElementById("count").textContent = reviews.length;
+
+        function goToCenter(behavior) {
+            window.scrollTo({
+                left: (archive.offsetWidth - window.innerWidth) / 2,
+                top: (archive.offsetHeight - window.innerHeight) / 2,
+                behavior
+            });
+        }
+
+        history.scrollRestoration = "manual";
+        goToCenter("instant");
+
+        // drag the white space to move around (touch screens already swipe to scroll)
+        let pan = null;        // last mouse position while dragging the background
+        let panned = false;    // did the mouse actually travel?
+        let travel = 0;
+
+        document.addEventListener("pointerdown", e => {
+            panned = false;
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            if (e.target.closest(".card, .held-card")) return;
+            if (e.clientX >= document.documentElement.clientWidth) return;     // scrollbar
+            if (e.clientY >= document.documentElement.clientHeight) return;
+            e.preventDefault();                   // no accidental text highlighting
+            pan = { x: e.clientX, y: e.clientY };
+            travel = 0;
+        });
+
+        document.addEventListener("pointermove", e => {
+            if (!pan) return;
+            const dx = e.clientX - pan.x;
+            const dy = e.clientY - pan.y;
+            travel += Math.hypot(dx, dy);
+            if (travel > 5) {
+                panned = true;
+                document.body.classList.add("panning");
+            }
+            window.scrollBy(-dx, -dy);            // page moves with your hand
+            pan = { x: e.clientX, y: e.clientY };
+        });
+
+        function endPan() {
+            pan = null;
+            document.body.classList.remove("panning");
+        }
+        document.addEventListener("pointerup", endPan);
+        document.addEventListener("pointercancel", endPan);
+        window.addEventListener("blur", endPan);
+
+        // a click on white space (not a drag) returns the card to the table
+        document.addEventListener("click", e => {
+            if (!panned && !e.target.closest(".card, .held-card")) putDown();
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") putDown();
+        });
+    </script>
+</body>
+</html>
