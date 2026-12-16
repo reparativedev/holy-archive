@@ -97,7 +97,7 @@ p.title {
 
 .pop-up-2 {
     position: fixed;
-    right: min(270px, 90vw);      /* open position: at pop-up 1's left edge */
+    right: min(370px, 90vw);      /* open position: at pop-up 1's left edge */
     bottom: 29px;
     width: max-content;
     max-width: min(320px, 90vw);
