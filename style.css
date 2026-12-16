@@ -1,13 +1,23 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
     font-family: serif;
 }
 
 header {
     margin-top: 0;
-    color: rgb(236, 236, 236);
-    background-color: #0033BB;
-    padding: 15px 15px;
-    border: 2px solid rgb(254, 225, 59);
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    width: 100%;
+    color: rgb(255, 255, 255);
+    background-color: #df1919;
+    border-bottom: 1px solid black;
+    padding: 5px 10px;
     position: fixed;
     top: 0;
     left: 0;
@@ -15,15 +25,18 @@ header {
     pointer-events: none;  /* clicks pass through to cards... */
 }
 
-h1 {
-    margin-bottom: -10px;
+div.header-group {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+p.title {
+    font-size: 1em;
     font-weight: 500;
     font-style: italic;
 }
 
-p {
-    margin-bottom: 0px;
-}
 
 img {
     width: 100%;
@@ -31,6 +44,7 @@ img {
 
 .archive-page {
     margin: 0;
+    background-color: rgb(219, 219, 219);
 
     
     --hand-width: 260px;
