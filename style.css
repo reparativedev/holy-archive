@@ -46,8 +46,8 @@ p.title {
     transition: transform 0.3s;
     cursor: pointer;
     pointer-events: auto;
-    margin: 10px 15px;
-    font-size: 2em;
+    margin: 10px 25px;
+    font-size: 5em;
 }
 
 .trigger-2 {
@@ -75,7 +75,7 @@ p.title {
     max-width: min(370px, 90vw);   /* ...but no wider than this */
     overflow-y: auto;              /* scrolls if the text is taller than the window */
     white-space: normal;
-    padding: 30px 15px 13px;
+    padding: 40px 15px 13px;
     background: #0827F5;
     color: white;
     border-bottom: 1px solid white;
