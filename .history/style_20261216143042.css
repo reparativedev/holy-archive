@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+    font-family: serif;
+}
+
+header {
+    margin-top: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    width: 100%;
+    color: white;
+    background-color: #0827F5;
+    border-top: 1px solid #0827F5;
+    padding: 5px 10px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    pointer-events: auto;
+    cursor: default;
+}
+
+div.header-group {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+p.title {
+    font-size: 1em;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.trigger-1 { 
+    position: fixed;
+    top: 0;
+    right: 0px;
+    z-index: 50;
+    transition: transform 0.3s;
+    cursor: pointer;
+    pointer-events: auto;
+    margin: 10px 15px;
+    font-size: 2em;
+}
+
+.trigger-2 {
+    display: inline-block;        /* lets it rotate */
+    transition: transform 0.3s;
+    cursor: pointer;
+    font-size: 2em;
+}
+
+
+.trigger-1:hover,
+.trigger-1.open { transform: rotate(-180deg); }
+
+.trigger-2:hover,
+.trigger-2.open { transform: rotate(-90deg); }
+
+
+.pop-up {
+    position: fixed;
+    top: 0;
+    bottom: 29px; 
+    right: 0;                    /* stretches to the bottom of the window */
+    width: max-content;            /* as wide as the longest line... */
+    max-width: min(270px, 90vw);   /* ...but no wider than this */
+    overflow-y: auto;              /* scrolls if the text is taller than the window */
+    white-space: normal;
+    padding: 110px 15px 10px;
+    background: #0827F5;
+    color: white;
+    border-bottom: 1px solid white;
+    z-index: 45;
+    transform: translateY(-100%);
+    transition: transform 0.5s;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pop-up p {
+    white-space: pre-wrap;         /* keeps your line breaks and indents */
+}
+
+.pop-up.open { transform: translateY(0); }
+
+.pop-up-2 {
+    position: fixed;
+    right: 0;
+    bottom: 29px;                 /* sits on top of the bottom bar */
+    width: max-content;
+    max-width: min(220px, 90vw);
+    padding: 15px;
+    background: white;
+    color: #0827F5;
+    border-left: 1px solid white;
+    z-index: 46;                  /* above pop-up (45), below header (50) */
+    transform: translateY(calc(100% + 29px));   /* hidden below the screen */
+    transition: transform 0.3s;
+}
+
+.pop-up-2.open { transform: translateY(0); }
+
+img {
+    width: 100%;
+}
+
+.archive-page {
+    margin: 0;
+    background-color: rgb(219, 219, 219);
+
+    
+    --hand-width: 260px;
+    --hand-left: 120px;  /* moves hand and card */
+    --card-width: 520px;
+    --card-left: calc(var(--hand-left) - 40px);
+    --grip: 172px;  /* card's bottom edge */
+}
+
+
+
+.archive {
+    position: relative;
+    isolation: isolate;    /* card stacking stays underneath header and hand */
+}
+
+.card {
+    position: absolute;
+    width: 180px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+    border-radius: 15px;
+}
+
+.card.tarot[data-side="rw"] {
+    padding: 10px;              /* border thickness: match this to the emoji cards */
+    background-color: white;    /* border color: match this too */
+    object-fit: fill;           /* keeps the border even on all four sides */
+}
+
+.card:active { cursor: grabbing; }
+
+.hand {
+    position: fixed;
+    left: var(--hand-left);
+    bottom: 29px;
+    width: var(--hand-width);
+    z-index: 40;
+    pointer-events: none;
+}
+
+.hand-back { z-index: 20; }
+
+.held-card {
+    position: fixed;
+    border-radius: 25px;
+    left: calc(var(--card-left) + var(--card-width) / 2);
+    translate: -50% 0;    /* keeps narrow cards centered in your hand */
+    bottom: var(--grip);
+    /* the normal width, or whatever width fits the height limit, if smaller */
+    width: min(var(--card-width), (100vh - var(--grip) - 120px) * var(--ratio));
+    height: auto;
+    filter: drop-shadow(0 2px 20px rgb(0 0 0 / 0.2));
+    z-index: 30;
+}
+
+.archive-page { cursor: grab; min-height: 100vh; }
+
+.panning, .panning .card { cursor: grabbing; }
