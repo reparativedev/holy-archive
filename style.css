@@ -19,10 +19,9 @@ header {
     border-bottom: 1px solid black;
     padding: 5px 10px;
     position: fixed;
-    top: 0;
+    bottom: 0;
     left: 0;
     z-index: 50;
-     /* clicks pass through to cards... */
     pointer-events: auto;
     cursor: default;
 }
@@ -40,10 +39,15 @@ p.title {
 }
 
 a {
-    display: inline-block;
+    position: fixed;
+    top: 0;
+    right: 10px;
+    z-index: 50;
     transition: transform 0.3s;
     cursor: pointer;
     pointer-events: auto;
+    margin: 20px;
+    font-size: 3em;
 }
 
 a:hover {
@@ -55,13 +59,22 @@ a:hover {
 .pop-up {
     position: fixed;
     top: 0;
-    width: 200px;
-    padding: 40px 15px 15px;       /* the top 50px keeps text clear of the header */
+    bottom: 28px; 
+    right: 0;                    /* stretches to the bottom of the window */
+    width: max-content;            /* as wide as the longest line... */
+    max-width: min(270px, 90vw);   /* ...but no wider than this */
+    overflow-y: auto;              /* scrolls if the text is taller than the window */
+    white-space: normal;
+    padding: 110px 15px 15px;
     background: rgb(121, 224, 242);
     border: 1px solid black;
-    z-index: 45;                   /* below the header (50) */
-    transform: translateY(-100%);  /* hidden above the screen */
+    z-index: 45;
+    transform: translateY(-100%);
     transition: transform 0.5s;
+}
+
+.pop-up p {
+    white-space: pre-wrap;         /* keeps your line breaks and indents */
 }
 
 .pop-up.open { transform: translateY(0); }
@@ -77,10 +90,10 @@ img {
 
     
     --hand-width: 260px;
-    --hand-left: 100px;  /* moves hand and card */
+    --hand-left: 120px;  /* moves hand and card */
     --card-width: 520px;
-    --card-left: calc(var(--hand-left) - 50px);
-    --grip: 142px;  /* card's bottom edge */
+    --card-left: calc(var(--hand-left) - 40px);
+    --grip: 172px;  /* card's bottom edge */
 }
 
 
@@ -100,12 +113,18 @@ img {
     border-radius: 15px;
 }
 
+.card.tarot[data-side="rw"] {
+    padding: 10px;              /* border thickness: match this to the emoji cards */
+    background-color: white;    /* border color: match this too */
+    object-fit: fill;           /* keeps the border even on all four sides */
+}
+
 .card:active { cursor: grabbing; }
 
 .hand {
     position: fixed;
     left: var(--hand-left);
-    bottom: 0;
+    bottom: 30px;
     width: var(--hand-width);
     z-index: 40;
     pointer-events: none;

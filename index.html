@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="archive-page">
+    <a class="trigger">😃</a>
     <header>
         <div class="header-group">
             <p class="title">And honestly? That's real.</p>
-            <a class="trigger">🩵</a>
         </div>
         <p>A curated archive of <span id="count"></span> screenshots of reviews for divination apps</p>
     </header>
@@ -25,7 +25,7 @@
 4. Poetic value of reviews, obliterature, it’s like a prayer into the void, like something no one has to read, a message in a bottle, the act of writing a review is like a cathartic prayer into the void, interesting to be an unintended audience
 5. Able to pick them up, touch the thing</p>
 <br>
-<p>Star Rothkopf 2026</p>
+<p>Created by Star Rothkopf 2026</p>
     </div>
 
     <div class="archive"></div>
@@ -57,7 +57,7 @@
             return { x, y, rx: 0, ry: 0, rz: parseFloat(card.style.rotate), size };
         }
 
-        const flight = { duration: 450, easing: "ease-in-out" };
+        const flight = { duration: 250, easing: "ease-in-out" };
         const TILT = 25;   // most degrees of 3D lean mid-flight
 
         // the three stages of a trip from the table to the hand
@@ -116,7 +116,31 @@
             };
         }
 
-        // drag to move, click (without moving) to pick up
+        // turn a tarot card to its edge, swap the picture, then turn it back
+        function flip(card) {
+            if (!card.naturalWidth || card.dataset.flipping) return;
+            card.dataset.flipping = "true";
+            card.style.height = `${card.offsetHeight}px`;   // both sides stay the same size
+
+            const turn = deg => `perspective(800px) rotateY(${deg}deg) scale(${deg ? 1.08 : 1})`;
+            const half = { duration: 160 };
+            const away = card.animate([{ transform: turn(0) }, { transform: turn(90) }],
+                { ...half, easing: "ease-in", fill: "forwards" });
+
+            away.onfinish = () => {
+                const showingBack = card.dataset.side === "rw";
+                card.dataset.side = showingBack ? "e" : "rw";
+                card.src = showingBack ? card.dataset.front : card.dataset.back;
+                card.alt = showingBack ? "Emoji tarot card" : "Rider-Waite tarot card";
+
+                const toward = card.animate([{ transform: turn(-90) }, { transform: turn(0) }],
+                    { ...half, easing: "ease-out" });
+                away.cancel();
+                toward.onfinish = () => delete card.dataset.flipping;
+            };
+        }
+
+        // drag to move, click (without moving) to flip (tarot) or pick up (review)
         function makeDraggable(card) {
             let startX, startY, originX, originY, moved;
             card.draggable = false;
@@ -144,7 +168,9 @@
             });
 
             card.addEventListener("pointerup", e => {
-                if (card.hasPointerCapture(e.pointerId) && !moved) pickUp(card);
+                if (!card.hasPointerCapture(e.pointerId) || moved) return;
+                if (card.dataset.back) flip(card);
+                else pickUp(card);
             });
         }
 
@@ -156,10 +182,16 @@
             return list;
         };
 
+        // each name has an emoji front (tarot_e) and a Rider-Waite back (tarot_rw)
+        const TAROT = ["death", "emp", "fool", "hp", "magic", "wheel"];
+        const front = name => `tarot_e/${name}_e.jpeg`;
+        const back = name => `tarot_rw/${name}_rw.jpg`;
+        TAROT.forEach(name => new Image().src = back(name));   // load early so flips don't blink
+
         // repeat the tarot designs until they make up 30% of the table
         const reviews = pics.filter(file => file.startsWith("pics/"));
-        const designs = shuffle(pics.filter(file => file.startsWith("tarot/")));
-        const tarotTotal = designs.length ? Math.round(reviews.length * 3 / 7) : 0;
+        const designs = shuffle(TAROT.map(name => ({ name })));
+        const tarotTotal = Math.round(reviews.length * 3 / 7);
         const tarot = Array.from({ length: tarotTotal }, (_, i) => designs[i % designs.length]);
         const deck = shuffle([...reviews, ...tarot]);
 
@@ -178,9 +210,17 @@
             const img = document.createElement("img");
             img.loading = "lazy";     // only downloads when you get near it
             img.decoding = "async";   // doesn't freeze the page while unpacking
-            img.src = file;
-            img.alt = file.startsWith("tarot/") ? "Emoji tarot card" : "App Store review screenshot";
             img.className = "card";
+            if (file.name) {                       // a tarot card: remember both sides
+                img.classList.add("tarot");
+                img.dataset.front = front(file.name);
+                img.dataset.back = back(file.name);
+                img.src = img.dataset.front;
+                img.alt = "Emoji tarot card";
+            } else {                               // a review screenshot
+                img.src = file;
+                img.alt = "App Store review screenshot";
+            }
 
             // its own cell in a loose grid, nudged so it doesn't look like one
             img.style.left = `${EDGE + (i % columns) * CELL_W + random(70)}px`;
