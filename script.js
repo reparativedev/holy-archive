@@ -143,7 +143,7 @@ const shuffle = list => {
 const TAROT = ["death", "emp", "fool", "hp", "magic", "wheel"];
 const front = name => `tarot_e/${name}_e.jpeg`;
 const back = name => `tarot_rw/${name}_rw.jpg`;
-TAROT.forEach(name => new Image().src = back(name));   // load early so flips don't blink
+TAROT.forEach(name => new Image().src = front(name));   // load early so flips don't blink
 
 // repeat the tarot designs until they make up 30% of the table
 const reviews = pics.filter(file => file.startsWith("pics/"));
@@ -170,10 +170,11 @@ deck.forEach((file, i) => {
     img.className = "card";
     if (file.name) {                      
         img.classList.add("tarot");
+        img.dataset.side = "rw";
         img.dataset.front = front(file.name);
         img.dataset.back = back(file.name);
-        img.src = img.dataset.front;
-        img.alt = "Emoji tarot card";
+        img.src = img.dataset.back;
+        img.alt = "Rider-Waite tarot card";
     } else {                             
         img.src = file;
         img.alt = "App Store review screenshot";
