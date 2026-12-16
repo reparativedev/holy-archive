@@ -7,14 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="archive-page">
-    <div class="top">
-        <header>
-            <div class="header-group">
-                <p class="title">And honestly? That's real.</p>
-                <a>🐎</a>
-            </div>
-            <p>A curated archive of <span id="count"></span> screenshots of reviews for divination apps</p>
-        </header>
+    <header>
+        <div class="header-group">
+            <p class="title">And honestly? That's real.</p>
+            <a class="trigger">🩵</a>
+        </div>
+        <p>A curated archive of <span id="count"></span> screenshots of reviews for divination apps</p>
+    </header>
+
+    <div class="pop-up">
+        <p>Writing ideas
+1. Spiritual and digital world not so far apart from each other, spiritual algorithms used for all time
+    1. Put flip tarot card design on the other side to make the two sides of the same card argument 
+2. Where does the spirit come from in the app?
+3. Similarities to how people use AI, unable to sit comfortably with the uncomfortable, answer unanswerable questjons
+    1. Psychoanalyze the internet, like if you did a tarot reading for the entire internet, that’s sort of AI
+4. Poetic value of reviews, obliterature, it’s like a prayer into the void, like something no one has to read, a message in a bottle, the act of writing a review is like a cathartic prayer into the void, interesting to be an unintended audience
+5. Able to pick them up, touch the thing</p>
+<br>
+<p>Star Rothkopf 2026</p>
     </div>
 
     <div class="archive"></div>
@@ -56,9 +67,6 @@
             const middle = {
                 x: start.x / 2,
                 y: start.y / 2,
-                rx: lean(),            // tips top or bottom away
-                ry: lean(),            // tips left or right away
-                rz: lean() / 2,        // spins flat
                 size: (start.size + 1) / 2
             };
             const end = { x: 0, y: 0, rx: 0, ry: 0, rz: 0, size: 1 };
@@ -80,6 +88,8 @@
             copy.width = card.naturalWidth;   // gives the browser its shape right away
             copy.height = card.naturalHeight;
             copy.className = "held-card";
+            copy.style.setProperty("--ratio", card.naturalWidth / card.naturalHeight);
+
             document.body.appendChild(copy);
             copy.animate(path(card, copy), flight);
 
@@ -241,6 +251,14 @@
 
         document.addEventListener("keydown", e => {
             if (e.key === "Escape") putDown();
+        });
+
+        const trigger = document.querySelector(".trigger");
+        const popUp = document.querySelector(".pop-up");
+
+        trigger.addEventListener("click", () => {
+            trigger.classList.toggle("open");
+            popUp.classList.toggle("open");
         });
     </script>
 </body>
