@@ -148,7 +148,7 @@ TAROT.forEach(name => new Image().src = front(name));   // load early so flips d
 // repeat the tarot designs until they make up 30% of the table
 const reviews = pics.filter(file => file.startsWith("pics/"));
 const designs = shuffle(TAROT.map(name => ({ name })));
-const tarotTotal = Math.round(reviews.length * 3 / 7);
+const tarotTotal = Math.round(reviews.length * 10 / 85);
 const tarot = Array.from({ length: tarotTotal }, (_, i) => designs[i % designs.length]);
 const deck = shuffle([...reviews, ...tarot]);
 
